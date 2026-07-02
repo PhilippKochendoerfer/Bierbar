@@ -62,7 +62,7 @@
 
         .buttons {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 15px;
             margin-bottom: 15px;
         }
@@ -71,6 +71,16 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+        }
+
+        .column-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .column-grid .btn-zurueck {
+            grid-column: 1 / -1;
         }
 
         .column-label {
@@ -249,9 +259,13 @@
         }
 
 
-        @media (max-width: 600px) {
+        @media (max-width: 300px) {
             .container {
                 padding: 20px;
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
             }
 
             .total {
@@ -313,6 +327,18 @@
                 <button class="btn-raus" onclick="addItem('Softdrink raus (2,50€ + 2€ Pfand)', 4.50)">
                     <i class="btn-icon fas fa-wine-bottle"></i>
                     <div class="btn-label">Softdrink raus<br>2,50€ + 2€ Pfand<br><strong>4,50 €</strong></div>
+                </button>
+                <button class="btn-zurueck" onclick="addItem('Flasche zurück', -2.00)">
+                    <i class="btn-icon far fa-circle"></i>
+                    <div class="btn-label">Flasche zurück<br><strong>-2,00 €</strong></div>
+                </button>
+            </div>
+
+            <div class="column">
+                <div class="column-label">Wasser</div>
+                <button class="btn-raus" onclick="addItem('Wasser raus (1€ + 2€ Pfand)', 3.00)">
+                    <i class="btn-icon fas fa-droplet"></i>
+                    <div class="btn-label">Wasser raus<br>1€ + 2€ Pfand<br><strong>3,00 €</strong></div>
                 </button>
                 <button class="btn-zurueck" onclick="addItem('Flasche zurück', -2.00)">
                     <i class="btn-icon far fa-circle"></i>
