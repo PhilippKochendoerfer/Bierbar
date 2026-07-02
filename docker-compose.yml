@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  webserver:
+    image: nginx:alpine
+    container_name: bierbar-webserver
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    restart: unless-stopped
