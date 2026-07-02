@@ -31,14 +31,6 @@
             width: 100%;
         }
 
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 1.8em;
-            font-weight: normal;
-        }
-
         .display {
             background: #f9f9f9;
             border: 2px solid #e0e0e0;
@@ -52,14 +44,16 @@
             font-size: 3em;
             font-weight: bold;
             color: #333;
-            margin-bottom: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e0e0e0;
         }
 
         .items-list {
             font-size: 0.9em;
             color: #666;
-            margin-top: 15px;
             text-align: left;
+            min-height: 100px;
         }
 
         .items-list div {
@@ -203,11 +197,29 @@
             font-size: 2em;
             font-weight: bold;
             color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .wechselgeld-details {
+            font-size: 0.9em;
+            color: #666;
+            text-align: left;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .wechselgeld-details div {
+            padding: 3px 0;
+        }
+
+        .wechselgeld-details strong {
+            color: #333;
         }
 
         .scheine-buttons {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 10px;
             margin-bottom: 10px;
         }
@@ -226,13 +238,20 @@
             border-color: #1976D2;
         }
 
+        .btn-schein:active {
+            background: #f44336;
+            border-color: #f44336;
+        }
+
+        .btn-schein.selected {
+            background: #f44336;
+            border-color: #f44336;
+        }
+
+
         @media (max-width: 600px) {
             .container {
                 padding: 20px;
-            }
-
-            h1 {
-                font-size: 1.5em;
             }
 
             .total {
@@ -254,7 +273,7 @@
             }
 
             .scheine-buttons {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(3, 1fr);
             }
 
             .btn-schein {
@@ -274,12 +293,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>�� Bierbar Kasse</h1>
 
-        <div class="display">
-            <div class="total" id="total">0,00 €</div>
-            <div class="items-list" id="items"></div>
-        </div>
 
         <div class="buttons">
             <div class="column">
@@ -307,6 +321,12 @@
             </div>
         </div>
 
+                <div class="display">
+            <div class="total" id="total">0,00 €</div>
+            <div class="items-list" id="items"></div>
+        </div>
+
+
         <div class="actions">
             <button class="btn-undo" onclick="undoLast()">↶ Rückgängig</button>
             <button class="btn-reset" onclick="reset()">🔄 Zurücksetzen</button>
@@ -316,12 +336,31 @@
             <h2>Wechselgeld-Rechner</h2>
             <div class="wechselgeld-display">
                 <div class="wechselgeld-amount" id="wechselgeld">0,00 €</div>
+                <div class="wechselgeld-details" id="calculation" style="display: none;"></div>
             </div>
             <div class="scheine-buttons">
                 <button class="btn-schein" onclick="calculateChange(5)">5 €</button>
                 <button class="btn-schein" onclick="calculateChange(10)">10 €</button>
+                <button class="btn-schein" onclick="calculateChange(15)">15 €</button>
                 <button class="btn-schein" onclick="calculateChange(20)">20 €</button>
+                <button class="btn-schein" onclick="calculateChange(25)">25 €</button>
+                <button class="btn-schein" onclick="calculateChange(30)">30 €</button>
+                <button class="btn-schein" onclick="calculateChange(35)">35 €</button>
+                <button class="btn-schein" onclick="calculateChange(40)">40 €</button>
+                <button class="btn-schein" onclick="calculateChange(45)">45 €</button>
                 <button class="btn-schein" onclick="calculateChange(50)">50 €</button>
+                <button class="btn-schein" onclick="calculateChange(55)">55 €</button>
+                <button class="btn-schein" onclick="calculateChange(60)">60 €</button>
+                <button class="btn-schein" onclick="calculateChange(65)">65 €</button>
+                <button class="btn-schein" onclick="calculateChange(70)">70 €</button>
+                <button class="btn-schein" onclick="calculateChange(75)">75 €</button>
+                <button class="btn-schein" onclick="calculateChange(80)">80 €</button>
+                <button class="btn-schein" onclick="calculateChange(85)">85 €</button>
+                <button class="btn-schein" onclick="calculateChange(90)">90 €</button>
+                <button class="btn-schein" onclick="calculateChange(95)">95 €</button>
+                <button class="btn-schein" onclick="calculateChange(100)">100 €</button>
+                <button class="btn-schein" onclick="calculateChange(105)">105 €</button>
+                <button class="btn-schein" onclick="calculateChange(110)">110 €</button>
             </div>
         </div>
     </div>
@@ -350,6 +389,10 @@
             updateDisplay();
             document.getElementById('wechselgeld').textContent = '0,00 €';
             document.getElementById('wechselgeld').style.color = '#4CAF50';
+            document.getElementById('calculation').style.display = 'none';
+            document.querySelectorAll('.btn-schein').forEach(btn => {
+                btn.classList.remove('selected');
+            });
         }
 
         function updateDisplay() {
@@ -373,13 +416,34 @@
         function calculateChange(paid) {
             const change = paid - total;
             const wechselgeldDiv = document.getElementById('wechselgeld');
+            const calculationDiv = document.getElementById('calculation');
+
+            // Remove selected class from all buttons
+            document.querySelectorAll('.btn-schein').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Add selected class to clicked button
+            event.target.classList.add('selected');
 
             if (change < 0) {
                 wechselgeldDiv.textContent = 'Zu wenig!';
                 wechselgeldDiv.style.color = '#f44336';
+                calculationDiv.style.display = 'block';
+                calculationDiv.innerHTML = `
+                    <div><strong>Gegeben:</strong> ${paid.toFixed(2).replace('.', ',')} €</div>
+                    <div><strong>Zu zahlen:</strong> ${total.toFixed(2).replace('.', ',')} €</div>
+                    <div style="color: #f44336;"><strong>Fehlt noch:</strong> ${Math.abs(change).toFixed(2).replace('.', ',')} €</div>
+                `;
             } else {
                 wechselgeldDiv.textContent = change.toFixed(2).replace('.', ',') + ' €';
                 wechselgeldDiv.style.color = '#4CAF50';
+                calculationDiv.style.display = 'block';
+                calculationDiv.innerHTML = `
+                    <div><strong>Gegeben:</strong> ${paid.toFixed(2).replace('.', ',')} €</div>
+                    <div><strong>Zu zahlen:</strong> ${total.toFixed(2).replace('.', ',')} €</div>
+                    <div style="color: #4CAF50;"><strong>Wechselgeld:</strong> ${change.toFixed(2).replace('.', ',')} €</div>
+                `;
             }
         }
 
